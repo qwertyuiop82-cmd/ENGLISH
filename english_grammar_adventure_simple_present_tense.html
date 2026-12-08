@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Grammar Adventure: Simple Present Tense</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito untuk kesan ceria dan sangat mudah dibaca -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tone.js untuk efek suara edukatif tanpa file eksternal -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Canvas Confetti untuk perayaan -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --color-blue: #2563EB;
+            --color-yellow: #FACC15;
+            --color-green: #22C55E;
+            --color-orange: #F97316;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, #1e3a8a 0%, #0f172a 100%);
+            font-family: 'Nunito', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Kontainer Utama Rasio 16:9 Responsif */
+        #game-wrapper {
+            width: 100vw;
+            height: 56.25vw; /* 16:9 Aspect Ratio */
+            max-height: 100vh;
+            max-width: 177.78vh; /* 16:9 Aspect Ratio */
+            position: relative;
+            background: linear-gradient(135deg, #EFF6FF 0%, #FEFCE8 50%, #F0FDF4 100%);
+            border-radius: 24px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 0 6px #3B82F6;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (max-width: 768px) {
+            #game-wrapper {
+                border-radius: 12px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 3px #3B82F6;
+            }
+        }
+
+        /* Tombol 3D Gaya Game Edukasi */
+        .btn-game {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom-width: 5px;
+            cursor: pointer;
+        }
+        .btn-game:hover:not(:disabled) {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+        .btn-game:active:not(:disabled) {
+            transform: translateY(3px);
+            border-bottom-width: 2px;
+        }
+        .btn-game:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Animasi Karakter Maskot */
+        @keyframes floatMascot {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+        .mascot-float {
+            animation: floatMascot 3s ease-in-out infinite;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.85); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Scrollbar halus khusus area konten jika layar sangat kecil */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.05);
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #93C5FD;
+            border-radius: 10px;
+        }
+
+        /* Chip Kata untuk Sentence Puzzle */
+        .word-chip {
+            transition: all 0.2s ease;
+            border-bottom: 4px solid #CBD5E1;
+        }
+        .word-chip:hover {
+            transform: translateY(-2px);
+            border-color: #3B82F6;
+        }
+        .word-chip:active {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- KONTENER UTAMA 16:9 -->
+<div id="game-wrapper">
+    
+    <!-- DEKORASI LATAR BELAKANG -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden opacity-25">
+        <div class="absolute -top-10 -left-10 w-48 h-48 rounded-full bg-blue-400"></div>
+        <div class="absolute top-1/4 right-10 w-32 h-32 rounded-full bg-yellow-400"></div>
+        <div class="absolute -bottom-12 left-1/3 w-56 h-56 rounded-full bg-green-400"></div>
+        <div class="absolute bottom-10 -right-8 w-40 h-40 rounded-full bg-orange-400"></div>
+    </div>
+
+    <!-- HEADER / TOP BAR (Tampil saat dalam permainan) -->
+    <header id="top-bar" class="hidden relative z-20 px-4 sm:px-6 py-2.5 bg-white/90 backdrop-blur-md border-b-4 border-blue-200 flex items-center justify-between gap-2 shrink-0">
+        <!-- Kiri: Navigasi Home & Back -->
+        <div class="flex items-center gap-2">
+            <button onclick="goHome()" title="Kembali ke Menu Utama" class="btn-game bg-orange-500 hover:bg-orange-400 border-orange-700 text-white px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1">
+                <span>🏠</span> <span class="hidden sm:inline">Home</span>
+            </button>
+            <button id="btn-back" onclick="prevStep()" title="Langkah Sebelumnya" class="btn-game bg-slate-200 hover:bg-slate-300 border-slate-400 text-slate-700 px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1">
+                <span>⬅️</span> <span class="hidden sm:inline">Back</span>
+            </button>
+            <button onclick="restartLevel()" title="Ulangi Level Ini" class="btn-game bg-yellow-400 hover:bg-yellow-300 border-yellow-600 text-slate-900 px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1">
+                <span>🔄</span> <span class="hidden md:inline">Restart</span>
+            </button>
+        </div>
+
+        <!-- Tengah: Info Level & Progress Bar -->
+        <div class="flex-1 max-w-md mx-2">
+            <div class="flex justify-between items-center text-xs sm:text-sm font-extrabold text-blue-900 mb-1">
+                <span id="header-level-title">Level 1: Grammar Explorer</span>
+                <span id="header-progress-text" class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">1 / 3</span>
+            </div>
+            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden p-0.5 border border-slate-300">
+                <div id="header-progress-bar" class="h-full bg-gradient-to-r from-blue-500 via-green-400 to-yellow-400 rounded-full transition-all duration-500" style="width: 33%"></div>
+            </div>
+        </div>
+
+        <!-- Kanan: Timer, Skor, dan Suara -->
+        <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Timer -->
+            <div id="timer-box" class="bg-orange-100 border-2 border-orange-400 px-2.5 py-1 rounded-xl flex items-center gap-1.5">
+                <span class="text-base sm:text-lg">⏱️</span>
+                <span id="timer-display" class="font-display font-bold text-orange-700 text-sm sm:text-base">00:00</span>
+            </div>
+            <!-- Skor -->
+            <div class="bg-green-100 border-2 border-green-500 px-3 py-1 rounded-xl flex items-center gap-1.5">
+                <span class="text-base sm:text-lg">⭐</span>
+                <span id="score-display" class="font-display font-bold text-green-700 text-sm sm:text-base">0</span>
+            </div>
+            <!-- Mute Toggle -->
+            <button id="btn-sound" onclick="toggleSound()" class="bg-blue-100 hover:bg-blue-200 border-2 border-blue-300 p-1.5 rounded-xl text-base sm:text-lg" title="Suara">
+                🔊
+            </button>
+        </div>
+    </header>
+
+    <!-- AREA KONTEN DINAMIS -->
+    <main id="main-stage" class="relative z-10 flex-1 flex flex-col items-center justify-center p-4 sm:p-6 overflow-y-auto custom-scroll">
+        <!-- Konten dirender lewat JavaScript -->
+    </main>
+
+    <!-- MODAL UMPAN BALIK (FEEDBACK OVERLAY) -->
+    <div id="feedback-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div id="feedback-card" class="bg-white rounded-3xl border-4 border-blue-500 max-w-lg w-full p-6 text-center shadow-2xl animate-pop">
+            <div id="feedback-icon" class="text-6xl mb-2">🎉</div>
+            <h3 id="feedback-title" class="font-display text-3xl font-bold text-green-600 mb-2">Excellent!</h3>
+            <p id="feedback-message" class="text-slate-700 font-bold text-base sm:text-lg mb-3"></p>
+            <div id="feedback-explanation" class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-3 text-sm text-blue-900 mb-5 text-left"></div>
+            <button id="feedback-next-btn" onclick="closeFeedbackAndNext()" class="btn-game w-full bg-green-500 hover:bg-green-400 border-green-700 text-white font-display text-xl font-bold py-3 rounded-2xl shadow-lg">
+                Next Challenge ➡️
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+/* ============================================================================
+   1. AUDIO ENGINE (TONE.JS) - Efek Suara Interaktif Tanpa File Eksternal
+   ============================================================================ */
+let soundEnabled = true;
+let audioInitialized = false;
+
+async function initAudio() {
+    if (!audioInitialized) {
+        try {
+            await Tone.start();
+            audioInitialized = true;
+        } catch (e) {
+            console.warn("Audio init skipped:", e);
+        }
+    }
+}
+
+function toggleSound() {
+    soundEnabled = !soundEnabled;
+    document.getElementById('btn-sound').textContent = soundEnabled ? '🔊' : '🔇';
+}
+
+function playSfx(type) {
+    if (!soundEnabled) return;
+    try {
+        const synth = new Tone.PolySynth(Tone.Synth).toDestination();
+        synth.volume.value = -8;
+        const now = Tone.now();
+
+        if (type === 'click') {
+            synth.triggerAttackRelease("C5", "32n", now);
+        } else if (type === 'correct') {
+            synth.triggerAttackRelease(["C5", "E5", "G5"], "16n", now);
+            synth.triggerAttackRelease(["C6"], "8n", now + 0.12);
+        } else if (type === 'wrong') {
+            synth.triggerAttackRelease(["E3", "Bb2"], "8n", now);
+        } else if (type === 'levelup') {
+            synth.triggerAttackRelease(["C4", "E4", "G4", "C5"], "16n", now);
+            synth.triggerAttackRelease(["D4", "F4", "A4", "D5"], "16n", now + 0.15);
+            synth.triggerAttackRelease(["E4", "G4", "B4", "E5"], "8n", now + 0.3);
+        }
+    } catch (e) {
+        // Abaikan jika browser memblokir audio sebelum interaksi
+    }
+}
+
+/* ============================================================================
+   2. DATABASE MATERI & SOAL SIMPLE PRESENT TENSE (KELAS VII SMP)
+   ============================================================================ */
+const GAME_DATA = {
+    // LEVEL 1: GRAMMAR EXPLORER (3 Kartu Konsep Utama)
+    level1: [
+        {
+            type: "Positive Sentence (+)",
+            badgeColor: "bg-green-500",
+            borderColor: "border-green-400",
+            bgTint: "bg-green-50",
+            formula: "Subject + Verb 1 (-s / -es) + Object / Complement",
+            ruleTitle: "Aturan Subjek & Kata Kerja:",
+            rules: [
+                "<b>I, You, We, They</b> ➔ Gunakan <b>Verb 1 asli</b> (tanpa -s/-es). Contoh: <i>play, study, go</i>.",
+                "<b>He, She, It</b> ➔ Tambahkan <b>-s / -es</b> pada Verb 1. Contoh: <i>plays, studies, goes</i>."
+            ],
+            examples: [
+                { icon: "🏸", en: "She plays badminton every Sunday.", id: "Dia (pr) bermain bulu tangkis setiap hari Minggu." },
+                { icon: "📚", en: "They study English every day.", id: "Mereka belajar Bahasa Inggris setiap hari." }
+            ],
+            tip: "Ingat! Jika subjeknya tunggal (He, She, It, Budi, The cat), kata kerjanya suka huruf 'S'!"
+        },
+        {
+            type: "Negative Sentence (-)",
+            badgeColor: "bg-orange-500",
+            borderColor: "border-orange-400",
+            bgTint: "bg-orange-50",
+            formula: "Subject + do / does + not + Verb 1 (dasar) + Object",
+            ruleTitle: "Penggunaan Do Not (Don't) & Does Not (Doesn't):",
+            rules: [
+                "<b>I, You, We, They</b> ➔ Gunakan <b>do not (don't) + Verb 1</b>.",
+                "<b>He, She, It</b> ➔ Gunakan <b>does not (doesn't) + Verb 1</b> (tanpa -s/-es lagi!)."
+            ],
+            examples: [
+                { icon: "🚫🏸", en: "She does not play badminton.", id: "Dia (pr) tidak bermain bulu tangkis." },
+                { icon: "🌙📖", en: "They do not study English at night.", id: "Mereka tidak belajar Bahasa Inggris pada malam hari." }
+            ],
+            tip: "Hati-hati! Setelah 'does not', kata kerja kembali ke bentuk dasar (play, bukan plays)."
+        },
+        {
+            type: "Interrogative Sentence (?)",
+            badgeColor: "bg-blue-600",
+            borderColor: "border-blue-400",
+            bgTint: "bg-blue-50",
+            formula: "Do / Does + Subject + Verb 1 (dasar) + Object + ?",
+            ruleTitle: "Cara Membuat Kalimat Tanya:",
+            rules: [
+                "<b>Do</b> + I / you / we / they + Verb 1 + ... ?",
+                "<b>Does</b> + he / she / it + Verb 1 + ... ?"
+            ],
+            examples: [
+                { icon: "❓🏸", en: "Does she play badminton?", id: "Apakah dia (pr) bermain bulu tangkis? (Yes, she does / No, she doesn't)" },
+                { icon: "❓📚", en: "Do they study English every day?", id: "Apakah mereka belajar Bahasa Inggris setiap hari? (Yes, they do)" }
+            ],
+            tip: "Letakkan 'Do' atau 'Does' di paling depan kalimat, dan jangan lupa tanda tanya (?) di akhir!"
+        }
+    ],
+
+    // LEVEL 2: CHOOSE THE CORRECT ANSWER (6 Soal Pilihan Ganda)
+    level2: [
+        {
+            icon: "⚽",
+            prompt: "Rafi _____ football with his friends every afternoon.",
+            options: ["play", "plays", "playing", "do play"],
+            answer: 1,
+            explanation: "Subjek 'Rafi' setara dengan 'He' (orang ketiga tunggal). Pada kalimat positif (+), kata kerja ditambah -s menjadi 'plays'."
+        },
+        {
+            icon: "🏫",
+            prompt: "We _____ to school by bicycle every morning.",
+            options: ["goes", "going", "go", "does go"],
+            answer: 2,
+            explanation: "Subjek 'We' menggunakan kata kerja dasar (Verb 1) tanpa tambahan -s/-es, yaitu 'go'."
+        },
+        {
+            icon: "🥛",
+            prompt: "My little sister _____ drink coffee in the morning.",
+            options: ["don't", "doesn't", "isn't", "not"],
+            answer: 1,
+            explanation: "'My little sister' setara dengan 'She'. Kalimat negatif Simple Present untuk She menggunakan 'does not' atau 'doesn't'."
+        },
+        {
+            icon: "🎸",
+            prompt: "_____ your brother play the guitar well?",
+            options: ["Do", "Is", "Are", "Does"],
+            answer: 3,
+            explanation: "'Your brother' setara dengan 'He'. Untuk membuat kalimat tanya (?), kita menggunakan 'Does' di awal kalimat."
+        },
+        {
+            icon: "🧹",
+            prompt: "They _____ clean the classroom on Sunday because it is a holiday.",
+            options: ["doesn't", "aren't", "don't", "not"],
+            answer: 2,
+            explanation: "Untuk subjek 'They', bentuk negatifnya adalah 'do not' atau 'don't' diikuti Verb 1 'clean'."
+        },
+        {
+            icon: "🐱",
+            prompt: "_____ cats like eating fish?",
+            options: ["Does", "Do", "Is", "Has"],
+            answer: 1,
+            explanation: "Perhatikan kata 'cats' (jamak/lebih dari satu = They). Jadi kata tanya yang benar adalah 'Do'."
+        }
+    ],
+
+    // LEVEL 3: SENTENCE PUZZLE (5 Soal Menyusun Kata Acak)
+    level3: [
+        {
+            badge: "Positive Sentence (+)",
+            hint: "Susun menjadi kalimat positif: 'Ibu memasak nasi goreng setiap pagi.'",
+            words: ["Mother", "cooks", "fried rice", "every morning."],
+            correctSentence: "Mother cooks fried rice every morning.",
+            explanation: "Pola (+): Subject (Mother) + Verb 1+s (cooks) + Object (fried rice) + Time (every morning)."
+        },
+        {
+            badge: "Negative Sentence (-)",
+            hint: "Susun menjadi kalimat negatif: 'Saya tidak menonton TV di sekolah.'",
+            words: ["I", "do", "not", "watch", "TV", "at school."],
+            correctSentence: "I do not watch TV at school.",
+            explanation: "Pola (-): Subject (I) + do not + Verb 1 (watch) + Object (TV) + Place (at school)."
+        },
+        {
+            badge: "Interrogative Sentence (?)",
+            hint: "Susun menjadi kalimat tanya: 'Apakah dia (pr) membaca buku setiap hari?'",
+            words: ["Does", "she", "read", "books", "every day?"],
+            correctSentence: "Does she read books every day?",
+            explanation: "Pola (?): Does + Subject (she) + Verb 1 dasar (read) + Object (books) + Time (every day?)."
+        },
+        {
+            badge: "Negative Sentence (-)",
+            hint: "Susun menjadi kalimat negatif: 'Ayah tidak pergi ke kantor pada hari Minggu.'",
+            words: ["Father", "does", "not", "go", "to the office", "on Sunday."],
+            correctSentence: "Father does not go to the office on Sunday.",
+            explanation: "Setelah 'does not', kata kerja kembali ke bentuk dasar 'go' (bukan goes)."
+        },
+        {
+            badge: "Interrogative Sentence (?)",
+            hint: "Susun menjadi kalimat tanya: 'Apakah kamu sarapan sebelum sekolah?'",
+            words: ["Do", "you", "eat", "breakfast", "before school?"],
+            correctSentence: "Do you eat breakfast before school?",
+            explanation: "Subjek 'you' berpasangan dengan 'Do' di awal kalimat tanya diikuti Verb 1 'eat'."
+        }
+    ],
+
+    // LEVEL 4: GRAMMAR CHALLENGE (5 Soal Transformasi Kalimat)
+    level4: [
+        {
+            difficulty: "Tahap 1 • Positif (+) ➔ Negatif (-)",
+            sourceSentence: "He drinks milk every night.",
+            targetLabel: "Ubahlah menjadi Kalimat Negatif (-):",
+            options: [
+                "He don't drink milk every night.",
+                "He does not drinks milk every night.",
+                "He does not drink milk every night.",
+                "He not drink milk every night."
+            ],
+            answer: 2,
+            explanation: "Subjek 'He' memakai 'does not', dan huruf 's' pada 'drinks' hilang sehingga kembali menjadi 'drink'."
+        },
+        {
+            difficulty: "Tahap 2 • Positif (+) ➔ Interogatif (?)",
+            sourceSentence: "They play basketball after school.",
+            targetLabel: "Ubahlah menjadi Kalimat Tanya (?):",
+            options: [
+                "Does they play basketball after school?",
+                "Do they play basketball after school?",
+                "Do they plays basketball after school?",
+                "Are they play basketball after school?"
+            ],
+            answer: 1,
+            explanation: "Karena subjeknya 'They', tambahkan 'Do' di depan kalimat dan tanda tanya (?) di akhir."
+        },
+        {
+            difficulty: "Tahap 3 • Positif (+) ➔ Interogatif (?)",
+            sourceSentence: "Sinta washes her bicycle on Saturday.",
+            targetLabel: "Ubahlah menjadi Kalimat Tanya (?):",
+            options: [
+                "Does Sinta wash her bicycle on Saturday?",
+                "Do Sinta wash her bicycle on Saturday?",
+                "Does Sinta washes her bicycle on Saturday?",
+                "Is Sinta washes her bicycle on Saturday?"
+            ],
+            answer: 0,
+            explanation: "'Sinta' = 'She'. Gunakan 'Does' di depan, dan ubah 'washes' kembali ke kata dasar 'wash'."
+        },
+        {
+            difficulty: "Tahap 4 • Negatif (-) ➔ Positif (+)",
+            sourceSentence: "The bird does not fly at night.",
+            targetLabel: "Ubahlah menjadi Kalimat Positif (+):",
+            options: [
+                "The bird fly at night.",
+                "The bird flying at night.",
+                "The bird flies at night.",
+                "The bird does flies at night."
+            ],
+            answer: 2,
+            explanation: "Pada kalimat positif (+), 'The bird' (It) membuat kata kerja 'fly' berubah menjadi 'flies'."
+        },
+        {
+            difficulty: "Tahap 5 • Interogatif (?) ➔ Negatif (-)",
+            sourceSentence: "Do you like spicy food?",
+            targetLabel: "Ubahlah menjadi Kalimat Negatif (-):",
+            options: [
+                "You doesn't like spicy food.",
+                "You do not like spicy food.",
+                "Do not you like spicy food.",
+                "You not likes spicy food."
+            ],
+            answer: 1,
+            explanation: "Bentuk negatif untuk subjek 'You' adalah 'You do not like spicy food.'"
+        }
+    ],
+
+    // LEVEL 5: FINAL BOSS - GRAMMAR MASTER (10 Soal Campuran)
+    level5: [
+        {
+            mode: "mcq",
+            icon: "👑",
+            prompt: "1/10 • My father _____ a newspaper every morning.",
+            options: ["read", "reads", "reading", "do read"],
+            answer: 1,
+            explanation: "My father (He) membutuhkan Verb 1 + s yaitu 'reads'."
+        },
+        {
+            mode: "fill",
+            icon: "✍️",
+            prompt: "2/10 • Lengkapi kalimat negatif berikut dengan kata yang tepat:",
+            sentenceBefore: "Dina and Rina",
+            sentenceAfter: "go to the library on Sunday.",
+            options: ["doesn't", "don't", "isn't"],
+            answer: 1,
+            explanation: "'Dina and Rina' berjumlah dua orang (They), sehingga menggunakan 'don't'."
+        },
+        {
+            mode: "puzzle",
+            icon: "🧩",
+            hint: "3/10 • Susun kalimat tanya dengan tepat:",
+            words: ["Does", "your cat", "sleep", "on the sofa?"],
+            correctSentence: "Does your cat sleep on the sofa?",
+            explanation: "Your cat (It) menggunakan 'Does' + Subject + Verb 1 dasar (sleep)."
+        },
+        {
+            mode: "mcq",
+            icon: "🍳",
+            prompt: "4/10 • What _____ your mother usually cook for dinner?",
+            options: ["do", "is", "does", "are"],
+            answer: 2,
+            explanation: "Subjeknya adalah 'your mother' (She), sehingga kata bantu tanya yang tepat adalah 'does'."
+        },
+        {
+            mode: "fill",
+            icon: "✍️",
+            prompt: "5/10 • Pilih kata kerja yang tepat untuk melengkapi kalimat:",
+            sentenceBefore: "A rabbit",
+            sentenceAfter: "carrots and vegetables.",
+            options: ["eat", "eats", "eating"],
+            answer: 1,
+            explanation: "'A rabbit' (seekor kelinci = It) membutuhkan akhiran -s pada kata kerja: 'eats'."
+        },
+        {
+            mode: "puzzle",
+            icon: "🧩",
+            hint: "6/10 • Susun kalimat negatif dengan benar:",
+            words: ["We", "do not", "play", "games", "during class."],
+            correctSentence: "We do not play games during class.",
+            explanation: "Subjek 'We' + 'do not' + Verb 1 'play' + Object 'games' + 'during class.'"
+        },
+        {
+            mode: "mcq",
+            icon: "🚌",
+            prompt: "7/10 • Pilih kalimat yang BENAR secara tata bahasa (grammar):",
+            options: [
+                "She don't likes ice cream.",
+                "She doesn't likes ice cream.",
+                "She doesn't like ice cream.",
+                "She not like ice cream."
+            ],
+            answer: 2,
+            explanation: "Struktur yang benar untuk 'She' adalah: She + doesn't + Verb 1 dasar (like)."
+        },
+        {
+            mode: "fill",
+            icon: "✍️",
+            prompt: "8/10 • Lengkapi kalimat tanya berikut:",
+            sentenceBefore: "",
+            sentenceAfter: "your friends study together after school?",
+            options: ["Does", "Do", "Is"],
+            answer: 1,
+            explanation: "'Your friends' (jamak/banyak = They) menggunakan 'Do' di awal kalimat tanya."
+        },
+        {
+            mode: "puzzle",
+            icon: "🧩",
+            hint: "9/10 • Susun kalimat positif rutinitas harian ini:",
+            words: ["Budi", "brushes", "his teeth", "twice a day."],
+            correctSentence: "Budi brushes his teeth twice a day.",
+            explanation: "Budi (He) + Verb 1+es (brushes) + his teeth + twice a day."
+        },
+        {
+            mode: "mcq",
+            icon: "🏆",
+            prompt: "10/10 • Final Boss Question: 'Does Andi speak English?' — 'Yes, _____.'",
+            options: ["he do", "he is", "he speaks", "he does"],
+            answer: 3,
+            explanation: "Jawaban singkat (short answer) untuk pertanyaan 'Does Andi...?' adalah 'Yes, he does.' atau 'No, he doesn't.'"
+        }
+    ]
+};
+
+/* ============================================================================
+   3. STATE PERMAINAN & KONTROL ALUR
+   ============================================================================ */
+let state = {
+    screen: 'home', // 'home', 'level1', 'level2', 'level3', 'level4', 'level5', 'summary'
+    stepIndex: 0,
+    score: 0,
+    correctCount: 0,
+    wrongCount: 0,
+    completedLevels: [false, false, false, false, false],
+    timerSeconds: 0,
+    timerInterval: null,
+    selectedWords: [], // Untuk Level 3 & Boss Puzzle
+    selectedFill: null, // Untuk Boss Fill-in-the-blank
+    answeredCurrent: false
+};
+
+const LEVEL_NAMES = {
+    level1: "Level 1: Grammar Explorer",
+    level2: "Level 2: Choose the Correct Answer",
+    level3: "Level 3: Sentence Puzzle",
+    level4: "Level 4: Grammar Challenge",
+    level5: "Level 5: Final Boss - Grammar Master"
+};
+
+function startTimer() {
+    stopTimer();
+    state.timerInterval = setInterval(() => {
+        state.timerSeconds++;
+        updateTimerUI();
+    }, 1000);
+}
+
+function stopTimer() {
+    if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+    }
+}
+
+function updateTimerUI() {
+    const mins = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
+    const secs = String(state.timerSeconds % 60).padStart(2, '0');
+    const el = document.getElementById('timer-display');
+    if (el) el.textContent = `${mins}:${secs}`;
+}
+
+function formatDuration(totalSec) {
+    const mins = Math.floor(totalSec / 60);
+    const secs = totalSec % 60;
+    return mins > 0 ? `${mins} menit ${secs} detik` : `${secs} detik`;
+}
+
+function updateHeader() {
+    const topBar = document.getElementById('top-bar');
+    if (state.screen === 'home' || state.screen === 'summary') {
+        topBar.classList.add('hidden');
+        return;
+    }
+    topBar.classList.remove('hidden');
+
+    const totalSteps = GAME_DATA[state.screen].length;
+    const currentStep = state.stepIndex + 1;
+    const pct = Math.round((currentStep / totalSteps) * 100);
+
+    document.getElementById('header-level-title').textContent = LEVEL_NAMES[state.screen];
+    document.getElementById('header-progress-text').textContent = `${currentStep} / ${totalSteps}`;
+    document.getElementById('header-progress-bar').style.width = `${pct}%`;
+    document.getElementById('score-display').textContent = state.score;
+
+    // Tombol Back hanya aktif jika stepIndex > 0 pada Level 1, atau bisa kembali ke level sebelumnya
+    const btnBack = document.getElementById('btn-back');
+    btnBack.disabled = (state.screen === 'level1' && state.stepIndex === 0);
+}
+
+/* ============================================================================
+   4. NAVIGASI UTAMA (START, HOME, BACK, RESTART, NEXT)
+   ============================================================================ */
+async function startNewGame(startLevel = 'level1') {
+    await initAudio();
+    playSfx('click');
+    state.score = 0;
+    state.correctCount = 0;
+    state.wrongCount = 0;
+    state.timerSeconds = 0;
+    state.completedLevels = [false, false, false, false, false];
+    updateTimerUI();
+    startTimer();
+    enterLevel(startLevel);
+}
+
+function enterLevel(levelKey) {
+    state.screen = levelKey;
+    state.stepIndex = 0;
+    state.selectedWords = [];
+    state.selectedFill = null;
+    state.answeredCurrent = false;
+    updateHeader();
+    renderScreen();
+}
+
+function goHome() {
+    playSfx('click');
+    stopTimer();
+    state.screen = 'home';
+    updateHeader();
+    renderScreen();
+}
+
+function restartLevel() {
+    playSfx('click');
+    if (state.screen.startsWith('level')) {
+        enterLevel(state.screen);
+    }
+}
+
+function prevStep() {
+    playSfx('click');
+    if (state.stepIndex > 0) {
+        state.stepIndex--;
+        state.selectedWords = [];
+        state.selectedFill = null;
+        state.answeredCurrent = false;
+        updateHeader();
+        renderScreen();
+    } else {
+        const order = ['level1', 'level2', 'level3', 'level4', 'level5'];
+        const idx = order.indexOf(state.screen);
+        if (idx > 0) {
+            enterLevel(order[idx - 1]);
+        }
+    }
+}
+
+function advanceStep() {
+    const items = GAME_DATA[state.screen];
+    if (state.stepIndex < items.length - 1) {
+        state.stepIndex++;
+        state.selectedWords = [];
+        state.selectedFill = null;
+        state.answeredCurrent = false;
+        updateHeader();
+        renderScreen();
+    } else {
+        // Level selesai!
+        playSfx('levelup');
+        const order = ['level1', 'level2', 'level3', 'level4', 'level5'];
+        const idx = order.indexOf(state.screen);
+        state.completedLevels[idx] = true;
+
+        if (idx < order.length - 1) {
+            // Lanjut ke level berikutnya
+            enterLevel(order[idx + 1]);
+        } else {
+            // Semua level selesai -> Halaman Hasil Akhir
+            stopTimer();
+            state.screen = 'summary';
+            updateHeader();
+            renderScreen();
+            launchConfetti();
+        }
+    }
+}
+
+function launchConfetti() {
+    if (typeof confetti === 'function') {
+        confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+    }
+}
+
+/* ============================================================================
+   5. SISTEM FEEDBACK & SKORING
+   ============================================================================ */
+function showFeedback(isCorrect, explanationText, pointsAwarded = 0) {
+    const modal = document.getElementById('feedback-modal');
+    const card = document.getElementById('feedback-card');
+    const icon = document.getElementById('feedback-icon');
+    const title = document.getElementById('feedback-title');
+    const msg = document.getElementById('feedback-message');
+    const exp = document.getElementById('feedback-explanation');
+    const btn = document.getElementById('feedback-next-btn');
+
+    modal.classList.remove('hidden');
+
+    if (isCorrect) {
+        playSfx('correct');
+        state.score += pointsAwarded;
+        state.correctCount++;
+        updateHeader();
+
+        const praises = ["Excellent!", "Great Job!"];
+        const chosenPraise = praises[Math.floor(Math.random() * praises.length)];
+
+        card.className = "bg-white rounded-3xl border-4 border-green-500 max-w-lg w-full p-6 text-center shadow-2xl animate-pop";
+        icon.textContent = "🌟";
+        title.textContent = chosenPraise;
+        title.className = "font-display text-3xl font-bold text-green-600 mb-1";
+        msg.innerHTML = `Jawabanmu tepat! <span class="inline-block bg-green-100 text-green-800 px-2.5 py-0.5 rounded-full text-sm">+${pointsAwarded} Poin</span>`;
+        btn.className = "btn-game w-full bg-green-500 hover:bg-green-400 border-green-700 text-white font-display text-xl font-bold py-3 rounded-2xl shadow-lg";
+        btn.textContent = "Next Challenge ➡️";
+    } else {
+        playSfx('wrong');
+        state.wrongCount++;
+
+        const encouragements = ["Try Again!", "Keep Learning!"];
+        const chosenEnc = encouragements[Math.floor(Math.random() * encouragements.length)];
+
+        card.className = "bg-white rounded-3xl border-4 border-orange-500 max-w-lg w-full p-6 text-center shadow-2xl animate-pop animate-shake";
+        icon.textContent = "💡";
+        title.textContent = chosenEnc;
+        title.className = "font-display text-3xl font-bold text-orange-600 mb-1";
+        msg.textContent = "Belum tepat, yuk perhatikan penjelasannya!";
+        btn.className = "btn-game w-full bg-orange-500 hover:bg-orange-400 border-orange-700 text-white font-display text-xl font-bold py-3 rounded-2xl shadow-lg";
+        btn.textContent = "Lanjutkan ➡️";
+    }
+
+    exp.innerHTML = `<strong>📘 Penjelasan Grammar:</strong><br>${explanationText}`;
+}
+
+function closeFeedbackAndNext() {
+    playSfx('click');
+    document.getElementById('feedback-modal').classList.add('hidden');
+    advanceStep();
+}
+
+/* ============================================================================
+   6. KOMPONEN MASKOT KARTUN (SVG RAMAH ANAK)
+   ============================================================================ */
+function getMascotSVG(mood = 'happy', sizeClass = 'w-24 h-24') {
+    return `
+    <div class="${sizeClass} mascot-float shrink-0 flex items-center justify-center">
+        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+            <!-- Badan Burung Hantu Pintar (Ollie the Owl) -->
+            <circle cx="60" cy="68" r="42" fill="#2563EB"/>
+            <ellipse cx="60" cy="76" rx="28" ry="26" fill="#DBEAFE"/>
+            <!-- Telinga / Jambul -->
+            <polygon points="26,38 38,20 48,36" fill="#1D4ED8"/>
+            <polygon points="94,38 82,20 72,36" fill="#1D4ED8"/>
+            <!-- Topi Wisuda Mini -->
+            <polygon points="60,12 90,22 60,32 30,22" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+            <line x1="86" y1="23" x2="86" y2="36" stroke="#F97316" stroke-width="3"/>
+            <circle cx="86" cy="37" r="3" fill="#F97316"/>
+            <!-- Mata Besar -->
+            <circle cx="44" cy="54" r="14" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="3"/>
+            <circle cx="76" cy="54" r="14" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="3"/>
+            <circle cx="46" cy="54" r="6" fill="#0F172A"/>
+            <circle cx="74" cy="54" r="6" fill="#0F172A"/>
+            <circle cx="48" cy="52" r="2" fill="#FFFFFF"/>
+            <circle cx="76" cy="52" r="2" fill="#FFFFFF"/>
+            <!-- Paruh -->
+            <polygon points="54,63 66,63 60,73" fill="#F97316"/>
+            <!-- Sayap -->
+            <ellipse cx="20" cy="72" rx="8" ry="18" transform="rotate(15 20 72)" fill="#1D4ED8"/>
+            <ellipse cx="100" cy="72" rx="8" ry="18" transform="rotate(-15 100 72)" fill="#1D4ED8"/>
+            <!-- Kaki -->
+            <rect x="44" y="105" width="10" height="6" rx="3" fill="#FACC15"/>
+            <rect x="66" y="105" width="10" height="6" rx="3" fill="#FACC15"/>
+        </svg>
+    </div>`;
+}
+
+/* ============================================================================
+   7. RENDER SETIAP LAYAR & LEVEL
+   ============================================================================ */
+function renderScreen() {
+    const stage = document.getElementById('main-stage');
+
+    if (state.screen === 'home') {
+        renderHomeScreen(stage);
+    } else if (state.screen === 'level1') {
+        renderLevel1(stage);
+    } else if (state.screen === 'level2') {
+        renderLevel2(stage);
+    } else if (state.screen === 'level3') {
+        renderLevel3(stage);
+    } else if (state.screen === 'level4') {
+        renderLevel4(stage);
+    } else if (state.screen === 'level5') {
+        renderLevel5(stage);
+    } else if (state.screen === 'summary') {
+        renderSummaryScreen(stage);
+    }
+}
+
+/* --- LAYAR UTAMA (HOME) --- */
+function renderHomeScreen(stage) {
+    stage.innerHTML = `
+    <div class="w-full max-w-5xl mx-auto flex flex-col items-center justify-center text-center animate-pop px-2">
+        <!-- Badge Materi -->
+        <div class="inline-flex items-center gap-2 bg-yellow-300 border-2 border-yellow-500 text-slate-900 px-4 py-1 rounded-full font-extrabold text-xs sm:text-sm mb-3 shadow-sm">
+            <span>🎓</span> <span>ENGLISH GRADE VII • SIMPLE PRESENT TENSE</span>
+        </div>
+
+        <!-- Judul & Maskot -->
+        <div class="flex flex-col md:flex-row items-center justify-center gap-4 mb-4">
+            ${getMascotSVG('happy', 'w-24 h-24 sm:w-32 sm:h-32')}
+            <div class="text-center md:text-left">
+                <h1 class="font-display text-3xl sm:text-5xl md:text-6xl font-bold text-blue-700 leading-tight drop-shadow-sm">
+                    English Grammar <span class="text-orange-500">Adventure</span>
+                </h1>
+                <p class="text-slate-600 font-bold text-sm sm:text-lg mt-1 max-w-xl">
+                    Kuasai pola kalimat <span class="text-green-600">Positive (+)</span>, <span class="text-orange-600">Negative (-)</span>, dan <span class="text-blue-600">Interrogative (?)</span> bersama Ollie!
+                </p>
+            </div>
+        </div>
+
+        <!-- Peta 5 Level -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3 w-full mb-6">
+            ${[
+                { key: 'level1', num: '1', name: 'Grammar Explorer', icon: '🗺️', color: 'bg-blue-500 border-blue-700' },
+                { key: 'level2', num: '2', name: 'Choose Answer', icon: '🎯', color: 'bg-green-500 border-green-700' },
+                { key: 'level3', num: '3', name: 'Sentence Puzzle', icon: '🧩', color: 'bg-yellow-400 border-yellow-600 text-slate-900' },
+                { key: 'level4', num: '4', name: 'Grammar Challenge', icon: '⚡', color: 'bg-orange-500 border-orange-700' },
+                { key: 'level5', num: '5', name: 'Grammar Master', icon: '👑', color: 'bg-purple-600 border-purple-800 col-span-2 sm:col-span-1' }
+            ].map(lvl => `
+                <button onclick="startNewGame('${lvl.key}')" class="btn-game ${lvl.color} ${lvl.key === 'level3' ? 'text-slate-900' : 'text-white'} p-3 rounded-2xl flex flex-col items-center justify-center shadow-md">
+                    <span class="text-2xl sm:text-3xl mb-1">${lvl.icon}</span>
+                    <span class="text-[11px] uppercase tracking-wider opacity-90 font-extrabold">Level ${lvl.num}</span>
+                    <span class="font-display font-bold text-xs sm:text-sm leading-tight">${lvl.name}</span>
+                </button>
+            `).join('')}
+        </div>
+
+        <!-- Tombol Start Utama -->
+        <button onclick="startNewGame('level1')" class="btn-game bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 border-green-800 text-white font-display text-2xl sm:text-3xl font-bold px-10 py-4 rounded-3xl shadow-xl flex items-center gap-3">
+            <span>🚀</span> <span>START ADVENTURE</span>
+        </button>
+    </div>`;
+}
+
+/* --- LEVEL 1: GRAMMAR EXPLORER --- */
+function renderLevel1(stage) {
+    const item = GAME_DATA.level1[state.stepIndex];
+    const isLast = state.stepIndex === GAME_DATA.level1.length - 1;
+
+    stage.innerHTML = `
+    <div class="w-full max-w-4xl mx-auto bg-white rounded-3xl border-4 ${item.borderColor} p-4 sm:p-6 shadow-xl animate-pop">
+        <!-- Header Kartu Materi -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="${item.badgeColor} text-white font-display font-bold px-4 py-1.5 rounded-full text-sm sm:text-lg shadow">
+                📘 ${item.type}
+            </span>
+            <span class="text-xs sm:text-sm font-extrabold text-slate-500">
+                Kartu Belajar ${state.stepIndex + 1} dari ${GAME_DATA.level1.length}
+            </span>
+        </div>
+
+        <!-- Rumus Utama -->
+        <div class="${item.bgTint} border-2 ${item.borderColor} rounded-2xl p-3 sm:p-4 mb-4 text-center">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">Rumus Pola Kalimat</div>
+            <div class="font-display text-lg sm:text-2xl font-bold text-slate-800">${item.formula}</div>
+        </div>
+
+        <!-- Grid Aturan & Contoh -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <!-- Kolom Aturan -->
+            <div class="bg-slate-50 rounded-2xl p-4 border-2 border-slate-200">
+                <h3 class="font-display font-bold text-blue-700 text-base sm:text-lg mb-2">📌 ${item.ruleTitle}</h3>
+                <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                    ${item.rules.map(r => `<li class="flex items-start gap-2"><span class="text-green-500 font-bold">✔</span><span>${r}</span></li>`).join('')}
+                </ul>
+            </div>
+
+            <!-- Kolom Contoh -->
+            <div class="bg-yellow-50/70 rounded-2xl p-4 border-2 border-yellow-300">
+                <h3 class="font-display font-bold text-orange-600 text-base sm:text-lg mb-2">🌟 Contoh Kalimat Sehari-hari:</h3>
+                <div class="space-y-2.5">
+                    ${item.examples.map(ex => `
+                        <div class="bg-white p-2.5 rounded-xl border border-yellow-200 flex items-center gap-3 shadow-sm">
+                            <span class="text-2xl sm:text-3xl">${ex.icon}</span>
+                            <div>
+                                <div class="font-extrabold text-slate-800 text-xs sm:text-sm">${ex.en}</div>
+                                <div class="text-slate-500 text-xs">${ex.id}</div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        </div>
+
+        <!-- Maskot Tip & Tombol Next -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t-2 border-slate-100">
+            <div class="flex items-center gap-3 bg-blue-50 px-3 py-2 rounded-2xl border border-blue-200 flex-1">
+                ${getMascotSVG('happy', 'w-12 h-12')}
+                <p class="text-xs sm:text-sm font-bold text-blue-900">💡 <strong>Tips Ollie:</strong> ${item.tip}</p>
+            </div>
+            <button onclick="handleLevel1Next()" class="btn-game bg-blue-600 hover:bg-blue-500 border-blue-800 text-white font-display font-bold text-base sm:text-lg px-6 py-3 rounded-2xl shrink-0 w-full sm:w-auto">
+                ${isLast ? 'Mulai Level 2 🎯' : 'Materi Berikutnya ➡️'}
+            </button>
+        </div>
+    </div>`;
+}
+
+function handleLevel1Next() {
+    playSfx('click');
+    state.score += 10; // Poin eksplorasi materi
+    updateHeader();
+    advanceStep();
+}
+
+/* --- LEVEL 2: CHOOSE THE CORRECT ANSWER --- */
+function renderLevel2(stage) {
+    const q = GAME_DATA.level2[state.stepIndex];
+    const letters = ['A', 'B', 'C', 'D'];
+
+    stage.innerHTML = `
+    <div class="w-full max-w-3xl mx-auto bg-white rounded-3xl border-4 border-green-400 p-5 sm:p-7 shadow-xl animate-pop">
+        <div class="flex items-center justify-between mb-4">
+            <span class="bg-green-500 text-white font-display font-bold px-4 py-1 rounded-full text-sm">
+                🎯 Pilih Jawaban yang Tepat!
+            </span>
+            <span class="text-sm font-extrabold text-slate-500">Soal ${state.stepIndex + 1} / ${GAME_DATA.level2.length}</span>
+        </div>
+
+        <!-- Pertanyaan -->
+        <div class="bg-green-50 border-2 border-green-200 rounded-2xl p-4 sm:p-6 mb-6 flex items-center gap-4">
+            <div class="text-4xl sm:text-5xl bg-white p-3 rounded-2xl shadow-sm border border-green-100">${q.icon}</div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-800 leading-snug">${q.prompt}</h2>
+        </div>
+
+        <!-- 4 Pilihan Jawaban -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+            ${q.options.map((opt, idx) => `
+                <button onclick="checkMCQAnswer(${idx}, ${q.answer}, \`${q.explanation}\`, 20)" class="btn-game bg-blue-50 hover:bg-blue-100 border-blue-300 text-slate-800 p-4 rounded-2xl flex items-center gap-3 text-left font-bold text-base sm:text-lg">
+                    <span class="w-9 h-9 rounded-xl bg-blue-600 text-white font-display font-bold flex items-center justify-center shrink-0">${letters[idx]}</span>
+                    <span>${opt}</span>
+                </button>
+            `).join('')}
+        </div>
+    </div>`;
+}
+
+function checkMCQAnswer(selectedIdx, correctIdx, explanation, points) {
+    if (state.answeredCurrent) return;
+    state.answeredCurrent = true;
+    const isCorrect = selectedIdx === correctIdx;
+    showFeedback(isCorrect, explanation, points);
+}
+
+/* --- LEVEL 3: SENTENCE PUZZLE --- */
+function renderLevel3(stage) {
+    const q = GAME_DATA.level3[state.stepIndex];
+    renderPuzzleUI(stage, q, "Level 3 • Sentence Puzzle", 25);
+}
+
+function renderPuzzleUI(stage, q, badgeTitle, points) {
+    // Daftar kata tersedia dengan indeks unik agar kata kembar tetap aman
+    const wordObjects = q.words.map((w, i) => ({ id: i, text: w }));
+    const availableWords = wordObjects.filter(wo => !state.selectedWords.some(sw => sw.id === wo.id));
+
+    stage.innerHTML = `
+    <div class="w-full max-w-3xl mx-auto bg-white rounded-3xl border-4 border-yellow-400 p-5 sm:p-6 shadow-xl animate-pop">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="bg-yellow-400 text-slate-900 font-display font-bold px-4 py-1 rounded-full text-sm">
+                🧩 ${q.badge || badgeTitle}
+            </span>
+            <span class="text-xs sm:text-sm font-extrabold text-slate-500">Klik kata untuk menyusun kalimat</span>
+        </div>
+
+        <p class="text-slate-700 font-bold text-sm sm:text-base mb-4 bg-yellow-50 p-3 rounded-xl border border-yellow-200">
+            💡 ${q.hint}
+        </p>
+
+        <!-- Area Susunan Kalimat (Drop Zone) -->
+        <div class="min-h-[76px] bg-blue-50/80 border-3 border-dashed border-blue-400 rounded-2xl p-3 mb-4 flex flex-wrap items-center gap-2">
+            ${state.selectedWords.length === 0 
+                ? `<span class="text-blue-400 font-bold text-sm mx-auto">Klik kata-kata di bawah ini sesuai urutan yang benar...</span>`
+                : state.selectedWords.map((sw, idx) => `
+                    <button onclick="removePuzzleWord(${idx})" class="word-chip bg-blue-600 text-white font-display font-bold px-3.5 py-2 rounded-xl text-base sm:text-lg shadow">
+                        ${sw.text}
+                    </button>
+                `).join('')
+            }
+        </div>
+
+        <!-- Bank Kata Acak -->
+        <div class="min-h-[64px] bg-slate-100 rounded-2xl p-3 mb-5 flex flex-wrap items-center justify-center gap-2.5">
+            ${availableWords.map(wo => `
+                <button onclick="addPuzzleWord(${wo.id}, '${wo.text.replace(/'/g, "\\'")}')" class="word-chip bg-white hover:bg-yellow-100 text-slate-800 font-display font-bold px-4 py-2 rounded-xl text-base sm:text-lg shadow-sm border border-slate-300">
+                    ${wo.text}
+                </button>
+            `).join('')}
+        </div>
+
+        <!-- Tombol Aksi Puzzle -->
+        <div class="flex items-center justify-between gap-3">
+            <button onclick="clearPuzzleWords()" class="btn-game bg-slate-200 hover:bg-slate-300 border-slate-400 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-sm sm:text-base">
+                🗑️ Reset Kata
+            </button>
+            <button onclick="checkPuzzleAnswer(\`${q.correctSentence}\`, \`${q.explanation}\`, ${points})" ${state.selectedWords.length !== q.words.length ? 'disabled' : ''} class="btn-game bg-green-500 hover:bg-green-400 border-green-700 text-white font-display font-bold px-6 py-2.5 rounded-xl text-base sm:text-lg shadow-md">
+                Periksa Kalimat ✔️
+            </button>
+        </div>
+    </div>`;
+}
+
+function addPuzzleWord(id, text) {
+    playSfx('click');
+    state.selectedWords.push({ id, text });
+    renderScreen();
+}
+
+function removePuzzleWord(index) {
+    playSfx('click');
+    state.selectedWords.splice(index, 1);
+    renderScreen();
+}
+
+function clearPuzzleWords() {
+    playSfx('click');
+    state.selectedWords = [];
+    renderScreen();
+}
+
+function checkPuzzleAnswer(correctSentence, explanation, points) {
+    if (state.answeredCurrent) return;
+    state.answeredCurrent = true;
+    const userSentence = state.selectedWords.map(w => w.text).join(' ');
+    const isCorrect = userSentence === correctSentence;
+    const fullExp = `Kalimat yang benar: <b>"${correctSentence}"</b><br>${explanation}`;
+    showFeedback(isCorrect, fullExp, points);
+}
+
+/* --- LEVEL 4: GRAMMAR CHALLENGE --- */
+function renderLevel4(stage) {
+    const q = GAME_DATA.level4[state.stepIndex];
+    const letters = ['A', 'B', 'C', 'D'];
+
+    stage.innerHTML = `
+    <div class="w-full max-w-3xl mx-auto bg-white rounded-3xl border-4 border-orange-400 p-5 sm:p-6 shadow-xl animate-pop">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="bg-orange-500 text-white font-display font-bold px-4 py-1 rounded-full text-xs sm:text-sm">
+                ⚡ ${q.difficulty}
+            </span>
+            <span class="text-xs sm:text-sm font-extrabold text-slate-500">Tantangan ${state.stepIndex + 1} / ${GAME_DATA.level4.length}</span>
+        </div>
+
+        <!-- Kalimat Awal -->
+        <div class="bg-slate-800 text-white rounded-2xl p-4 mb-4 text-center shadow-inner">
+            <div class="text-xs uppercase tracking-wider text-yellow-400 font-bold mb-1">Kalimat Awal:</div>
+            <div class="font-display text-xl sm:text-2xl font-bold">"${q.sourceSentence}"</div>
+        </div>
+
+        <p class="font-extrabold text-orange-700 text-sm sm:text-base mb-3">🔄 ${q.targetLabel}</p>
+
+        <!-- Pilihan Transformasi -->
+        <div class="grid grid-cols-1 gap-2.5">
+            ${q.options.map((opt, idx) => `
+                <button onclick="checkMCQAnswer(${idx}, ${q.answer}, \`${q.explanation}\`, 25)" class="btn-game bg-orange-50 hover:bg-orange-100 border-orange-300 text-slate-800 p-3.5 rounded-2xl flex items-center gap-3 text-left font-bold text-sm sm:text-base">
+                    <span class="w-8 h-8 rounded-xl bg-orange-500 text-white font-display font-bold flex items-center justify-center shrink-0">${letters[idx]}</span>
+                    <span>${opt}</span>
+                </button>
+            `).join('')}
+        </div>
+    </div>`;
+}
+
+/* --- LEVEL 5: FINAL BOSS - GRAMMAR MASTER --- */
+function renderLevel5(stage) {
+    const q = GAME_DATA.level5[state.stepIndex];
+
+    if (q.mode === 'puzzle') {
+        renderPuzzleUI(stage, q, "Final Boss • Sentence Puzzle", 30);
+        return;
+    }
+
+    if (q.mode === 'fill') {
+        stage.innerHTML = `
+        <div class="w-full max-w-3xl mx-auto bg-white rounded-3xl border-4 border-purple-500 p-5 sm:p-7 shadow-xl animate-pop">
+            <div class="flex items-center justify-between mb-4">
+                <span class="bg-purple-600 text-white font-display font-bold px-4 py-1 rounded-full text-sm">
+                    👑 Final Boss • Lengkapi Kalimat
+                </span>
+                <span class="text-sm font-extrabold text-purple-700">Boss Battle ${state.stepIndex + 1} / 10</span>
+            </div>
+
+            <p class="text-slate-600 font-bold text-sm sm:text-base mb-4">${q.prompt}</p>
+
+            <!-- Kotak Kalimat Rumpang -->
+            <div class="bg-purple-50 border-2 border-purple-300 rounded-2xl p-5 mb-6 text-center font-display text-xl sm:text-2xl font-bold text-slate-800 leading-relaxed">
+                ${q.sentenceBefore}
+                <span class="inline-block min-w-[110px] px-3 py-0.5 mx-1 border-b-4 border-purple-600 bg-white text-purple-700 rounded-lg">
+                    ${state.selectedFill !== null ? q.options[state.selectedFill] : '_____'}
+                </span>
+                ${q.sentenceAfter}
+            </div>
+
+            <!-- Pilihan Kata Pengisi -->
+            <div class="grid grid-cols-3 gap-3 mb-5">
+                ${q.options.map((opt, idx) => `
+                    <button onclick="selectFillOption(${idx})" class="btn-game ${state.selectedFill === idx ? 'bg-purple-600 border-purple-800 text-white' : 'bg-slate-100 hover:bg-purple-100 border-slate-300 text-slate-800'} py-3.5 rounded-2xl font-display font-bold text-lg sm:text-xl">
+                        ${opt}
+                    </button>
+                `).join('')}
+            </div>
+
+            <button onclick="checkMCQAnswer(${state.selectedFill}, ${q.answer}, \`${q.explanation}\`, 30)" ${state.selectedFill === null ? 'disabled' : ''} class="btn-game w-full bg-green-500 hover:bg-green-400 border-green-700 text-white font-display font-bold text-lg py-3 rounded-2xl shadow-md">
+                Kunci Jawaban 🔒
+            </button>
+        </div>`;
+        return;
+    }
+
+    // Default: mode 'mcq' di Final Boss
+    const letters = ['A', 'B', 'C', 'D'];
+    stage.innerHTML = `
+    <div class="w-full max-w-3xl mx-auto bg-white rounded-3xl border-4 border-purple-500 p-5 sm:p-7 shadow-xl animate-pop">
+        <div class="flex items-center justify-between mb-4">
+            <span class="bg-purple-600 text-white font-display font-bold px-4 py-1 rounded-full text-sm">
+                👑 Final Boss • Pilihan Ganda
+            </span>
+            <span class="text-sm font-extrabold text-purple-700">Boss Battle ${state.stepIndex + 1} / 10</span>
+        </div>
+
+        <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-4 sm:p-5 mb-5 flex items-center gap-4">
+            <div class="text-4xl bg-white p-3 rounded-2xl shadow-sm">${q.icon}</div>
+            <h2 class="font-display text-lg sm:text-2xl font-bold text-slate-800">${q.prompt}</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${q.options.map((opt, idx) => `
+                <button onclick="checkMCQAnswer(${idx}, ${q.answer}, \`${q.explanation}\`, 30)" class="btn-game bg-purple-50 hover:bg-purple-100 border-purple-300 text-slate-800 p-4 rounded-2xl flex items-center gap-3 text-left font-bold text-base sm:text-lg">
+                    <span class="w-9 h-9 rounded-xl bg-purple-600 text-white font-display font-bold flex items-center justify-center shrink-0">${letters[idx]}</span>
+                    <span>${opt}</span>
+                </button>
+            `).join('')}
+        </div>
+    </div>`;
+}
+
+function selectFillOption(idx) {
+    playSfx('click');
+    state.selectedFill = idx;
+    renderScreen();
+}
+
+/* --- HALAMAN HASIL AKHIR (SUMMARY) --- */
+function renderSummaryScreen(stage) {
+    const totalQuestions = state.correctCount + state.wrongCount;
+    const accuracy = totalQuestions > 0 ? Math.round((state.correctCount / totalQuestions) * 100) : 100;
+
+    let stars = 1;
+    let badgeTitle = "Grammar Apprentice";
+    let motivation = "Terus berlatih ya! Kamu sudah berani menyelesaikan semua tantangan Simple Present Tense!";
+
+    if (accuracy >= 85) {
+        stars = 3;
+        badgeTitle = "🏆 GRAND GRAMMAR MASTER 🏆";
+        motivation = "Luar biasa! Kamu menguasai pola kalimat Positif (+), Negatif (-), dan Interogatif (?) dengan sangat sempurna!";
+    } else if (accuracy >= 60) {
+        stars = 2;
+        badgeTitle = "⭐ JUNIOR GRAMMAR HERO ⭐";
+        motivation = "Kerja bagus! Pemahaman Simple Present Tense kamu sudah hebat, sedikit latihan lagi pasti sempurna!";
+    }
+
+    stage.innerHTML = `
+    <div class="w-full max-w-3xl mx-auto bg-white rounded-3xl border-4 border-yellow-400 p-5 sm:p-7 text-center shadow-2xl animate-pop">
+        <div class="inline-block bg-blue-600 text-white font-display font-bold px-5 py-1 rounded-full text-sm mb-2">
+            ADVENTURE COMPLETED!
+        </div>
+
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-800 mb-2">${badgeTitle}</h2>
+
+        <!-- Bintang Penghargaan -->
+        <div class="flex justify-center gap-2 text-4xl sm:text-5xl my-3">
+            ${[1, 2, 3].map(s => `<span class="${s <= stars ? 'opacity-100 scale-110' : 'opacity-25 grayscale'} transition-all">⭐</span>`).join('')}
+        </div>
+
+        <!-- Statistik Skor -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-5">
+            <div class="bg-blue-50 border-2 border-blue-200 p-3 rounded-2xl">
+                <div class="text-xs font-extrabold text-blue-600 uppercase">Total Skor</div>
+                <div class="font-display text-2xl sm:text-3xl font-bold text-blue-900">${state.score}</div>
+            </div>
+            <div class="bg-green-50 border-2 border-green-200 p-3 rounded-2xl">
+                <div class="text-xs font-extrabold text-green-600 uppercase">Benar</div>
+                <div class="font-display text-2xl sm:text-3xl font-bold text-green-700">${state.correctCount}</div>
+            </div>
+            <div class="bg-orange-50 border-2 border-orange-200 p-3 rounded-2xl">
+                <div class="text-xs font-extrabold text-orange-600 uppercase">Salah</div>
+                <div class="font-display text-2xl sm:text-3xl font-bold text-orange-700">${state.wrongCount}</div>
+            </div>
+            <div class="bg-yellow-50 border-2 border-yellow-300 p-3 rounded-2xl">
+                <div class="text-xs font-extrabold text-yellow-700 uppercase">Waktu</div>
+                <div class="font-display text-lg sm:text-xl font-bold text-slate-800 mt-1">${formatDuration(state.timerSeconds)}</div>
+            </div>
+        </div>
+
+        <!-- Pesan Motivasi & Maskot -->
+        <div class="bg-gradient-to-r from-blue-50 to-green-50 border-2 border-blue-200 rounded-2xl p-4 mb-6 flex items-center gap-4 text-left">
+            ${getMascotSVG('happy', 'w-16 h-16')}
+            <p class="text-slate-700 font-bold text-sm sm:text-base">${motivation}</p>
+        </div>
+
+        <!-- Tombol Main Lagi / Home -->
+        <div class="flex flex-col sm:flex-row justify-center gap-3">
+            <button onclick="startNewGame('level1')" class="btn-game bg-green-500 hover:bg-green-400 border-green-700 text-white font-display font-bold text-lg px-8 py-3 rounded-2xl shadow-md">
+                🔄 Main Lagi (Restart)
+            </button>
+            <button onclick="goHome()" class="btn-game bg-blue-600 hover:bg-blue-500 border-blue-800 text-white font-display font-bold text-lg px-8 py-3 rounded-2xl shadow-md">
+                🏠 Menu Utama
+            </button>
+        </div>
+    </div>`;
+}
+
+// Inisialisasi Game saat halaman selesai dimuat
+window.onload = function() {
+    renderScreen();
+};
+</script>
+</body>
+</html>
